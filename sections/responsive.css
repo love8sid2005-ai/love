@@ -1,0 +1,563 @@
+/* ============================================
+   RESPONSIVE - Идеальная мобильная адаптация
+   ============================================ */
+
+/* Единая система брейкпоинтов */
+/* 
+   - 480px: Малые телефоны
+   - 768px: Планшеты (портрет)
+   - 968px: Планшеты (альбом) / Малые ноутбуки
+   - 1024px: Ноутбуки
+   - 1200px: Десктопы
+*/
+
+/* ============================================
+   Глобальные оптимизации для мобильных
+   ============================================ */
+
+@media (max-width: 768px) {
+    /* Отключение дорогих эффектов на мобильных */
+    * {
+        -webkit-tap-highlight-color: transparent;
+    }
+    
+    /* Оптимизация анимаций */
+    .section,
+    .quality-card,
+    .comparison-item,
+    .compliment-card {
+        will-change: transform, opacity;
+    }
+    
+    /* Уменьшение blur для производительности */
+    .navbar,
+    .footer,
+    .quality-card,
+    .comparison-item {
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+    
+    /* Оптимизация шрифтов */
+    html {
+        font-size: 14px;
+    }
+    
+    /* Улучшение touch-событий */
+    button,
+    a,
+    .nav-link,
+    .quality-node,
+    .comparison-item {
+        -webkit-touch-callout: none;
+        touch-action: manipulation;
+    }
+}
+
+/* ============================================
+   Адаптация заголовков
+   ============================================ */
+
+@media (max-width: 968px) {
+    .section-title {
+        font-size: 2.5rem;
+    }
+    
+    .section-subtitle {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2rem;
+        line-height: 1.2;
+        padding: 0 1rem;
+    }
+    
+    .section-subtitle {
+        font-size: 0.95rem;
+        padding: 0 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 1.75rem;
+    }
+    
+    .section-subtitle {
+        font-size: 0.9rem;
+    }
+}
+
+/* ============================================
+   Адаптация контейнеров
+   ============================================ */
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .section {
+        padding: 3rem 0;
+    }
+}
+
+/* ============================================
+   Оптимизация сеток
+   ============================================ */
+
+@media (max-width: 768px) {
+    /* Универсальные сетки становятся одноколоночными */
+    [class*="grid"]:not(.qualities-map):not(.footer-main) {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+    }
+    
+    /* Статистика в 2 колонки */
+    .about-stats,
+    .qualities-summary,
+    .compliments-stats,
+    .comparison-stats {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 1rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Статистика в 1 колонку на маленьких экранах */
+    .about-stats,
+    .qualities-summary,
+    .compliments-stats,
+    .comparison-stats {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ============================================
+   Оптимизация карточек
+   ============================================ */
+
+@media (max-width: 768px) {
+    .quality-card,
+    .comparison-item,
+    .compliment-card,
+    .fact-card,
+    .timeline-item {
+        padding: 1.5rem;
+    }
+    
+    /* Упрощение hover эффектов на touch устройствах */
+    @media (hover: none) {
+        .quality-card:hover,
+        .comparison-item:hover,
+        .compliment-card:hover {
+            transform: none;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .quality-card,
+    .comparison-item,
+    .compliment-card,
+    .fact-card {
+        padding: 1.25rem;
+    }
+}
+
+/* ============================================
+   Оптимизация кнопок
+   ============================================ */
+
+@media (max-width: 768px) {
+    /* Минимальный размер touch-цели 44x44px */
+    button,
+    .btn-primary,
+    .btn-secondary,
+    .action-btn,
+    .nav-link {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0.875rem 1.5rem;
+    }
+    
+    /* Кнопки на всю ширину в мобильном меню */
+    .nav-menu .nav-link {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ============================================
+   Оптимизация форм и инпутов
+   ============================================ */
+
+@media (max-width: 768px) {
+    input[type="text"],
+    input[type="email"],
+    input[type="range"],
+    textarea,
+    select {
+        font-size: 16px; /* Предотвращает zoom на iOS */
+        min-height: 44px;
+    }
+    
+    /* Улучшение слайдеров на touch */
+    input[type="range"] {
+        -webkit-appearance: none;
+        touch-action: pan-x;
+    }
+}
+
+/* ============================================
+   Оптимизация модальных окон
+   ============================================ */
+
+@media (max-width: 768px) {
+    .modal-content,
+    .goddess-modal-content,
+    .quality-expanded,
+    .expanded-content {
+        width: 95% !important;
+        max-width: 95% !important;
+        margin: 1rem !important;
+        padding: 1.5rem !important;
+        max-height: 90vh !important;
+    }
+    
+    .modal-content img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+/* ============================================
+   Оптимизация навигации
+   ============================================ */
+
+@media (max-width: 480px) {
+    .navbar .container {
+        padding: 0.75rem 1rem;
+    }
+    
+    .logo-text {
+        font-size: 1.1rem;
+    }
+    
+    .logo-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+}
+
+/* ============================================
+   Оптимизация футера
+   ============================================ */
+
+@media (max-width: 480px) {
+    .footer {
+        padding: 2.5rem 0 1rem;
+    }
+    
+    .footer-main {
+        gap: 2rem;
+    }
+    
+    .footer-logo-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+    
+    .logo-main {
+        font-size: 1.5rem;
+    }
+}
+
+/* ============================================
+   Оптимизация hero секции
+   ============================================ */
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+        line-height: 1.2;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    .hero-cta {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .hero-cta .btn-primary,
+    .hero-cta .btn-secondary {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.95rem;
+    }
+}
+
+/* ============================================
+   Оптимизация калькулятора
+   ============================================ */
+
+@media (max-width: 480px) {
+    #result {
+        font-size: 3.5rem;
+    }
+    
+    .percent {
+        font-size: 2rem;
+    }
+    
+    .category-group {
+        padding: 1rem;
+    }
+    
+    .control-group {
+        padding: 1rem 0;
+    }
+}
+
+/* ============================================
+   Оптимизация карты качеств
+   ============================================ */
+
+@media (max-width: 480px) {
+    .qualities-map {
+        height: 50vh;
+        min-height: 350px;
+    }
+    
+    .node-core {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .node-icon {
+        font-size: 1.2rem;
+    }
+    
+    .node-label {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.5rem;
+    }
+}
+
+/* ============================================
+   Оптимизация слайдеров
+   ============================================ */
+
+@media (max-width: 768px) {
+    .slider-item {
+        padding: 0 1rem;
+    }
+    
+    .slider-controls {
+        gap: 0.75rem;
+    }
+    
+    .slider-btn {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+/* ============================================
+   Оптимизация таймлайна
+   ============================================ */
+
+@media (max-width: 768px) {
+    .timeline-item {
+        grid-template-columns: auto 1fr;
+        gap: 1.5rem;
+    }
+    
+    .timeline-content {
+        margin-left: 0;
+    }
+    
+    .timeline-line {
+        left: 20px;
+    }
+}
+
+/* ============================================
+   Оптимизация уведомлений
+   ============================================ */
+
+@media (max-width: 768px) {
+    .notification {
+        bottom: 1rem;
+        right: 1rem;
+        left: 1rem;
+        width: auto;
+        padding: 1rem 1.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* ============================================
+   Оптимизация производительности
+   ============================================ */
+
+/* Отключение анимаций для пользователей с prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Оптимизация для слабых устройств */
+@media (max-width: 768px) {
+    /* Уменьшение количества частиц */
+    .particle:nth-child(n+20) {
+        display: none;
+    }
+    
+    /* Упрощение градиентов */
+    .qualities-map::before {
+        opacity: 0.3;
+    }
+}
+
+/* ============================================
+   Ландшафтная ориентация
+   ============================================ */
+
+@media (max-width: 968px) and (orientation: landscape) {
+    .section {
+        padding: 3rem 0;
+    }
+    
+    .hero-section {
+        min-height: auto;
+        padding: 4rem 0;
+    }
+    
+    .qualities-map {
+        height: 60vh;
+        min-height: 400px;
+    }
+}
+
+/* ============================================
+   Высокие экраны (iPhone X и подобные)
+   ============================================ */
+
+@supports (padding: max(0px)) {
+    @media (max-width: 768px) {
+        .navbar {
+            padding-top: max(1rem, env(safe-area-inset-top));
+        }
+        
+        .footer {
+            padding-bottom: max(2rem, env(safe-area-inset-bottom));
+        }
+        
+        .section {
+            padding-left: max(0, env(safe-area-inset-left));
+            padding-right: max(0, env(safe-area-inset-right));
+        }
+    }
+}
+
+/* ============================================
+   Оптимизация изображений
+   ============================================ */
+
+@media (max-width: 768px) {
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+    
+    /* Lazy loading для изображений */
+    img[loading="lazy"] {
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+    
+    img[loading="lazy"].loaded {
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   Улучшение читаемости
+   ============================================ */
+
+@media (max-width: 768px) {
+    p,
+    .quality-card p,
+    .comparison-item p,
+    .compliment-card p {
+        line-height: 1.7;
+        font-size: 0.95rem;
+    }
+    
+    h3 {
+        font-size: 1.3rem;
+    }
+    
+    h4 {
+        font-size: 1.1rem;
+    }
+}
+
+/* ============================================
+   Оптимизация скролла
+   ============================================ */
+
+@media (max-width: 768px) {
+    html {
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+/* ============================================
+   Улучшение доступности
+   ============================================ */
+
+@media (max-width: 768px) {
+    /* Увеличение контраста для лучшей читаемости */
+    .text-secondary {
+        color: var(--text-primary);
+        opacity: 0.9;
+    }
+    
+    /* Улучшение видимости фокуса */
+    a:focus,
+    button:focus,
+    input:focus {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
+    }
+}
+

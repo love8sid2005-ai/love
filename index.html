@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#d4af37">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Для самой избранной</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="sections/hero.css">
+    <link rel="stylesheet" href="sections/about.css">
+    <link rel="stylesheet" href="sections/qualities.css">
+    <link rel="stylesheet" href="sections/comparison.css">
+    <link rel="stylesheet" href="sections/compliments.css">
+    <link rel="stylesheet" href="sections/calculator.css">
+    <link rel="stylesheet" href="sections/navbar.css">
+    <link rel="stylesheet" href="sections/footer.css">
+    <link rel="stylesheet" href="sections/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Модальные окна -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <img id="modalImage" src="" alt="Увеличенное фото">
+        </div>
+    </div>
+
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-message">
+                <h3>Мое послание</h3>
+                <p id="modalMessageText"></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="goddessModal" class="goddess-modal">
+        <div class="goddess-modal-content">
+            <button class="goddess-modal-close">&times;</button>
+            <div id="goddessModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Навигация -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-background"></div>
+        <div class="nav-glow"></div>
+        <div class="container">
+            <a href="#hero" class="logo">
+                <span class="logo-icon"><i class="fas fa-heart"></i></span>
+                <span class="logo-text">Для тебя</span>
+                <span class="logo-shine"></span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#hero" class="nav-link" data-section="hero">
+                    <span class="nav-icon"><i class="fas fa-home"></i></span>
+                    <span class="nav-text">Главная</span>
+                    <span class="nav-indicator"></span>
+                </a></li>
+                <li><a href="#about" class="nav-link" data-section="about">
+                    <span class="nav-icon"><i class="fas fa-star"></i></span>
+                    <span class="nav-text">О ней</span>
+                    <span class="nav-indicator"></span>
+                </a></li>
+                <li><a href="#qualities" class="nav-link" data-section="qualities">
+                    <span class="nav-icon"><i class="fas fa-gem"></i></span>
+                    <span class="nav-text">Качества</span>
+                    <span class="nav-indicator"></span>
+                </a></li>
+                <li><a href="#comparison" class="nav-link" data-section="comparison">
+                    <span class="nav-icon"><i class="fas fa-crown"></i></span>
+                    <span class="nav-text">Сравнение</span>
+                    <span class="nav-indicator"></span>
+                </a></li>
+                <li><a href="#compliments" class="nav-link" data-section="compliments">
+                    <span class="nav-icon"><i class="fas fa-heart"></i></span>
+                    <span class="nav-text">Комплименты</span>
+                    <span class="nav-indicator"></span>
+                </a></li>
+                <li><a href="#calculator" class="nav-link" data-section="calculator">
+                    <span class="nav-icon"><i class="fas fa-calculator"></i></span>
+                    <span class="nav-text">Калькулятор</span>
+                    <span class="nav-indicator"></span>
+                </a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle">
+                <span class="toggle-line"></span>
+                <span class="toggle-line"></span>
+                <span class="toggle-line"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Секция: Герой -->
+    <section id="hero" class="section hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Для самой <span class="highlight">невероятной</span></h1>
+                <p class="hero-subtitle">Сайт, созданный с нежностью, чтобы выразить то, что словами передать сложно</p>
+                <div class="hero-cta">
+                    <button class="btn-primary" id="openMessageBtn">Мое послание</button>
+                    <a href="#calculator" class="btn-secondary">Калькулятор эмоций</a>
+                </div>
+            </div>
+            <div class="hero-decoration">
+                <div class="decoration-circle"></div>
+                <div class="decoration-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция: О ней -->
+    <section id="about" class="section about-section">
+        <div class="container">
+            <h2 class="section-title">О самой избранной</h2>
+            
+            <!-- Главный контент -->
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="about-intro">Есть люди, которые меняют твой мир просто своим присутствием. Ты - один из таких людей. С твоим появлением в моей жизни все обрело новые краски, смыслы и значения.</p>
+                    <p>Твой взгляд, твоя улыбка, твои размышления - все это создает неповторимую вселенную, в которую хочется возвращаться снова и снова.</p>
+                    
+                    <!-- Счетчик времени вместе -->
+                    <div class="time-counter-card">
+                        <div class="time-counter-header">
+                            <i class="fas fa-clock"></i>
+                            <h3>Время вместе</h3>
+                        </div>
+                        <div class="time-counter-display" id="timeCounter">
+                            <div class="time-unit">
+                                <span class="time-value" id="daysCount">0</span>
+                                <span class="time-label">Дней</span>
+                            </div>
+                            <div class="time-separator">:</div>
+                            <div class="time-unit">
+                                <span class="time-value" id="hoursCount">0</span>
+                                <span class="time-label">Часов</span>
+                            </div>
+                            <div class="time-separator">:</div>
+                            <div class="time-unit">
+                                <span class="time-value" id="minutesCount">0</span>
+                                <span class="time-label">Минут</span>
+                            </div>
+                        </div>
+                        <div class="time-counter-note">
+                            <i class="fas fa-info-circle"></i>
+                            <span>С момента знакомства: 25 октября 2025, 14:20</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-image">
+                    <div class="memory-card">
+                        <div class="memory-header">
+                            <i class="fas fa-calendar-heart"></i>
+                            <h3>25 октября 2025</h3>
+                        </div>
+                        <div class="memory-content">
+                            <div class="memory-icon-large">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <p class="memory-text">День, когда все изменилось</p>
+                            <div class="memory-details">
+                                <div class="memory-detail-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>14:20</span>
+                                </div>
+                                <div class="memory-detail-item">
+                                    <i class="fas fa-sparkles"></i>
+                                    <span>Начало истории</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="memory-footer">
+                            <i class="fas fa-infinity"></i>
+                            <span>Бесконечность моментов впереди</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Статистика -->
+            <div class="about-stats">
+                <div class="stat">
+                    <div class="stat-icon"><i class="fas fa-gem"></i></div>
+                    <span class="stat-number" data-target="100">0</span>
+                    <span class="stat-suffix">%</span>
+                    <span class="stat-label">Неповторимость</span>
+                </div>
+                <div class="stat">
+                    <div class="stat-icon"><i class="fas fa-infinity"></i></div>
+                    <span class="stat-number" data-target="999">0</span>
+                    <span class="stat-suffix">+</span>
+                    <span class="stat-label">Мотивация</span>
+                </div>
+                <div class="stat">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <span class="stat-number" data-target="24">0</span>
+                    <span class="stat-suffix">/7</span>
+                    <span class="stat-label">В моих размышлениях</span>
+                </div>
+                <div class="stat">
+                    <div class="stat-icon"><i class="fas fa-star"></i></div>
+                    <span class="stat-number" data-target="1000">0</span>
+                    <span class="stat-suffix">+</span>
+                    <span class="stat-label">Моментов</span>
+                </div>
+            </div>
+
+            <!-- Интерактивные факты -->
+            <div class="about-facts">
+                <h3 class="facts-title">
+                    <i class="fas fa-sparkles"></i>
+                    <span>Факты о тебе</span>
+                </h3>
+                <div class="facts-grid" id="factsGrid">
+                    <div class="fact-card" data-fact="1">
+                        <div class="fact-icon"><i class="fas fa-magic"></i></div>
+                        <h4 class="fact-title">Твоя улыбка</h4>
+                        <p class="fact-description">Способна осветить даже самый пасмурный день и заставить мир вокруг стать ярче.</p>
+                        <div class="fact-reveal">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                    <div class="fact-card" data-fact="2">
+                        <div class="fact-icon"><i class="fas fa-brain"></i></div>
+                        <h4 class="fact-title">Твой интеллект</h4>
+                        <p class="fact-description">Каждая беседа с тобой открывает новые горизонты и заставляет мыслить глубже.</p>
+                        <div class="fact-reveal">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                    <div class="fact-card" data-fact="3">
+                        <div class="fact-icon"><i class="fas fa-heart"></i></div>
+                        <h4 class="fact-title">Твоя душа</h4>
+                        <p class="fact-description">Доброта и теплота, которые ты даришь, делают мир лучше для всех вокруг.</p>
+                        <div class="fact-reveal">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                    <div class="fact-card" data-fact="4">
+                        <div class="fact-icon"><i class="fas fa-star"></i></div>
+                        <h4 class="fact-title">Твоя самобытность</h4>
+                        <p class="fact-description">Неповторимая комбинация качеств, которая делает тебя единственной в своем роде.</p>
+                        <div class="fact-reveal">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline важных моментов -->
+            <div class="about-timeline">
+                <h3 class="timeline-title">
+                    <i class="fas fa-history"></i>
+                    <span>Важные моменты</span>
+                </h3>
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+                    <div class="timeline-items">
+                        <div class="timeline-item" data-year="2025">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">2025</div>
+                            <h4 class="timeline-event">Первая встреча</h4>
+                                <p class="timeline-description">Момент, когда все изменилось. Твой взгляд, твоя улыбка - все это останется в памяти навсегда.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" data-year="2025">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">2025</div>
+                                <h4 class="timeline-event">Первая беседа</h4>
+                                <p class="timeline-description">Каждое слово, каждая мысль - все это создавало магию, которую невозможно забыть.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" data-year="2025">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">2025</div>
+                                <h4 class="timeline-event">Настоящее</h4>
+                                <p class="timeline-description">Каждый день с тобой - это новое открытие, новая страница в книге наших моментов.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" data-year="∞">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">∞</div>
+                                <h4 class="timeline-event">Будущее</h4>
+                                <p class="timeline-description">С бесконечностью моментов, которые еще предстоит пережить вместе.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Интерактивные цитаты -->
+            <div class="about-quotes">
+                <h3 class="quotes-title">
+                    <i class="fas fa-quote-left"></i>
+                    <span>Мысли о тебе</span>
+                </h3>
+                <div class="quotes-carousel" id="quotesCarousel">
+                    <div class="quote-slide active">
+                        <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                        <p class="quote-text">"Ты - тот человек, который делает каждый день особенным просто своим существованием."</p>
+                        <div class="quote-author">
+                            <i class="fas fa-heart"></i>
+                            <span>Из моих размышлений</span>
+                        </div>
+                    </div>
+                    <div class="quote-slide">
+                        <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                        <p class="quote-text">"Рядом с тобой время течет иначе - быстрее, когда ты рядом, и бесконечно медленно, когда тебя нет."</p>
+                        <div class="quote-author">
+                            <i class="fas fa-heart"></i>
+                            <span>Из моих размышлений</span>
+                        </div>
+                    </div>
+                    <div class="quote-slide">
+                        <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                        <p class="quote-text">"Ты превращаешь обычные моменты в волшебные воспоминания, которые я буду хранить вечно."</p>
+                        <div class="quote-author">
+                            <i class="fas fa-heart"></i>
+                            <span>Из моих размышлений</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="quotes-controls">
+                    <button class="quote-btn prev-quote" id="prevQuote">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="quotes-indicators" id="quotesIndicators"></div>
+                    <button class="quote-btn next-quote" id="nextQuote">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция: Качества -->
+    <section id="qualities" class="section qualities-section">
+        <div class="qualities-particles" id="qualitiesParticles"></div>
+        <div class="container">
+            <div class="qualities-header">
+                <h2 class="section-title">Почему я влюбился</h2>
+                <p class="qualities-subtitle">Каждое открытие твоих достоинств - это новая глава в истории моих чувств</p>
+            </div>
+
+            <!-- Интерактивная карта качеств -->
+            <div class="qualities-map" id="qualitiesMap">
+                <div class="quality-node" data-quality="smile" style="--x: 10%; --y: 20%;">
+                    <div class="node-core">
+                        <div class="node-icon"><i class="fas fa-smile-beam"></i></div>
+                        <div class="node-pulse"></div>
+                    </div>
+                    <div class="node-label">Улыбка</div>
+                    <div class="node-intensity" style="--intensity: 100%;"></div>
+                </div>
+                <div class="quality-node" data-quality="intelligence" style="--x: 30%; --y: 15%;">
+                    <div class="node-core">
+                        <div class="node-icon"><i class="fas fa-brain"></i></div>
+                        <div class="node-pulse"></div>
+                    </div>
+                    <div class="node-label">Интеллект</div>
+                    <div class="node-intensity" style="--intensity: 95%;"></div>
+                </div>
+                <div class="quality-node" data-quality="soul" style="--x: 50%; --y: 10%;">
+                    <div class="node-core">
+                        <div class="node-icon"><i class="fas fa-heart"></i></div>
+                        <div class="node-pulse"></div>
+                    </div>
+                    <div class="node-label">Душа</div>
+                    <div class="node-intensity" style="--intensity: 100%;"></div>
+                </div>
+                <div class="quality-node" data-quality="uniqueness" style="--x: 70%; --y: 18%;">
+                    <div class="node-core">
+                        <div class="node-icon"><i class="fas fa-star"></i></div>
+                        <div class="node-pulse"></div>
+                    </div>
+                    <div class="node-label">Самобытность</div>
+                    <div class="node-intensity" style="--intensity: 98%;"></div>
+                </div>
+                <div class="quality-node" data-quality="eyes" style="--x: 15%; --y: 45%;">
+                    <div class="node-core">
+                        <div class="node-icon"><i class="fas fa-eye"></i></div>
+                        <div class="node-pulse"></div>
+                    </div>
+                    <div class="node-label">Взгляд</div>
+                    <div class="node-intensity" style="--intensity: 92%;"></div>
+                </div>
+                <div class="quality-node" data-quality="voice" style="--x: 35%; --y: 50%;">
+                    <div class="node-core">
+                        <div class="node-icon"><i class="fas fa-microphone"></i></div>
+                        <div class="node-pulse"></div>
+                    </div>
+                    <div class="node-label">Голос</div>
+                    <div class="node-intensity" style="--intensity: 88%;"></div>
+                </div>
+                <div class="quality-node" data-quality="humor" style="--x: 55%; --y: 48%;">
+                    <div class="node-core">
+                        <div class="node-icon"><i class="fas fa-laugh"></i></div>
+                        <div class="node-pulse"></div>
+                    </div>
+                    <div class="node-label">Юмор</div>
+                    <div class="node-intensity" style="--intensity: 90%;"></div>
+                </div>
+                <div class="quality-node" data-quality="kindness" style="--x: 75%; --y: 52%;">
+                    <div class="node-core">
+                        <div class="node-icon"><i class="fas fa-hands-helping"></i></div>
+                        <div class="node-pulse"></div>
+                    </div>
+                    <div class="node-label">Доброта</div>
+                    <div class="node-intensity" style="--intensity: 97%;"></div>
+                </div>
+                <div class="quality-node" data-quality="strength" style="--x: 20%; --y: 75%;">
+                    <div class="node-core">
+                        <div class="node-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div class="node-pulse"></div>
+                    </div>
+                    <div class="node-label">Сила</div>
+                    <div class="node-intensity" style="--intensity: 93%;"></div>
+                </div>
+                <div class="quality-node" data-quality="creativity" style="--x: 40%; --y: 78%;">
+                    <div class="node-core">
+                        <div class="node-icon"><i class="fas fa-palette"></i></div>
+                        <div class="node-pulse"></div>
+                    </div>
+                    <div class="node-label">Креативность</div>
+                    <div class="node-intensity" style="--intensity: 85%;"></div>
+                </div>
+                <div class="quality-node" data-quality="empathy" style="--x: 60%; --y: 80%;">
+                    <div class="node-core">
+                        <div class="node-icon"><i class="fas fa-user-friends"></i></div>
+                        <div class="node-pulse"></div>
+                    </div>
+                    <div class="node-label">Эмпатия</div>
+                    <div class="node-intensity" style="--intensity: 94%;"></div>
+                </div>
+                <div class="quality-node" data-quality="grace" style="--x: 80%; --y: 75%;">
+                    <div class="node-core">
+                        <div class="node-icon"><i class="fas fa-feather"></i></div>
+                        <div class="node-pulse"></div>
+                    </div>
+                    <div class="node-label">Грация</div>
+                    <div class="node-intensity" style="--intensity: 91%;"></div>
+                </div>
+                <div class="quality-node" data-quality="wisdom" style="--x: 25%; --y: 60%;">
+                    <div class="node-core">
+                        <div class="node-icon"><i class="fas fa-lightbulb"></i></div>
+                        <div class="node-pulse"></div>
+                    </div>
+                    <div class="node-label">Мудрость</div>
+                    <div class="node-intensity" style="--intensity: 96%;"></div>
+                </div>
+                <div class="quality-node" data-quality="passion" style="--x: 65%; --y: 65%;">
+                    <div class="node-core">
+                        <div class="node-icon"><i class="fas fa-fire"></i></div>
+                        <div class="node-pulse"></div>
+                    </div>
+                    <div class="node-label">Страсть</div>
+                    <div class="node-intensity" style="--intensity: 89%;"></div>
+                </div>
+                <div class="quality-node" data-quality="honesty" style="--x: 45%; --y: 30%;">
+                    <div class="node-core">
+                        <div class="node-icon"><i class="fas fa-handshake"></i></div>
+                        <div class="node-pulse"></div>
+                    </div>
+                    <div class="node-label">Честность</div>
+                    <div class="node-intensity" style="--intensity: 92%;"></div>
+                </div>
+            </div>
+
+            <!-- Детальное раскрытие качества -->
+            <div class="quality-expanded" id="qualityExpanded">
+                <button class="expanded-close" id="expandedClose">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="expanded-content" id="expandedContent"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция: Сравнение с богинями -->
+    <section id="comparison" class="section comparison-section">
+        <div class="container">
+            <h2 class="section-title">Сравнение с богинями всех времен</h2>
+            <p class="section-subtitle">Твои качества достойны сравнения с величайшими богинями мифологии</p>
+            
+            <!-- Поиск -->
+            <div class="comparison-search">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" id="goddessSearch" placeholder="Поиск богини по имени или качеству...">
+                    <button class="search-clear" id="searchClear">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Сортировка -->
+            <div class="comparison-sort">
+                <span class="sort-label">Сортировать:</span>
+                <select class="sort-select" id="goddessSort">
+                    <option value="default">По умолчанию</option>
+                    <option value="name-asc">По имени (А-Я)</option>
+                    <option value="name-desc">По имени (Я-А)</option>
+                    <option value="mythology">По мифологии</option>
+                </select>
+            </div>
+            
+            <!-- Фильтры по мифологиям -->
+            <div class="comparison-filters">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-globe"></i>
+                    <span>Все</span>
+                </button>
+                <button class="filter-btn" data-filter="greek">
+                    <i class="fas fa-columns"></i>
+                    <span>Древняя Греция</span>
+                </button>
+                <button class="filter-btn" data-filter="roman">
+                    <i class="fas fa-building"></i>
+                    <span>Древний Рим</span>
+                </button>
+                <button class="filter-btn" data-filter="norse">
+                    <i class="fas fa-snowflake"></i>
+                    <span>Скандинавия</span>
+                </button>
+                <button class="filter-btn" data-filter="egyptian">
+                    <i class="fas fa-eye"></i>
+                    <span>Древний Египет</span>
+                </button>
+                <button class="filter-btn" data-filter="slavic">
+                    <i class="fas fa-sun"></i>
+                    <span>Славянская</span>
+                </button>
+                <button class="filter-btn" data-filter="indian">
+                    <i class="fas fa-om"></i>
+                    <span>Индия</span>
+                </button>
+                <button class="filter-btn" data-filter="japanese">
+                    <i class="fas fa-torii-gate"></i>
+                    <span>Япония</span>
+                </button>
+                <button class="filter-btn" data-filter="celtic">
+                    <i class="fas fa-tree"></i>
+                    <span>Кельтская</span>
+                </button>
+                <button class="filter-btn" data-filter="chinese">
+                    <i class="fas fa-dragon"></i>
+                    <span>Китай</span>
+                </button>
+            </div>
+
+            <!-- Статистика -->
+            <div class="comparison-stats">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-crown"></i></div>
+                    <div class="stat-content">
+                        <span class="stat-number" id="totalGoddesses">24</span>
+                        <span class="stat-label">Богинь</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-globe-americas"></i></div>
+                    <div class="stat-content">
+                        <span class="stat-number" id="totalMythologies">11</span>
+                        <span class="stat-label">Мифологий</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-star"></i></div>
+                    <div class="stat-content">
+                        <span class="stat-number" id="activeFilters">1</span>
+                        <span class="stat-label">Активен</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Контейнер с богинями -->
+            <div class="comparison-container">
+                <!-- Древняя Греция -->
+                <div class="comparison-item" data-mythology="greek" data-category="beauty">
+                    <div class="comparison-badge">Древняя Греция</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>Αφροδίτη</h3>
+                            <span class="comparison-name">Афродита</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-venus"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Афродита, ты воплощаешь совершенное изящество и гармонию, притягивая взгляды и сердца.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-heart"></i> Изящество</span>
+                            <span class="quality-tag"><i class="fas fa-magic"></i> Очарование</span>
+                            <span class="quality-tag"><i class="fas fa-gem"></i> Гармония</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="aphrodite">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <div class="comparison-item" data-mythology="greek" data-category="wisdom">
+                    <div class="comparison-badge">Древняя Греция</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>Αθηνά</h3>
+                            <span class="comparison-name">Афина</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Афина, ты обладаешь мудростью и стратегическим мышлением, решая задачи с изяществом и умом.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-lightbulb"></i> Мудрость</span>
+                            <span class="quality-tag"><i class="fas fa-chess"></i> Стратегия</span>
+                            <span class="quality-tag"><i class="fas fa-book"></i> Знания</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="athena">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <div class="comparison-item" data-mythology="greek" data-category="independence">
+                    <div class="comparison-badge">Древняя Греция</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>Άρτεμις</h3>
+                            <span class="comparison-name">Артемида</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-moon"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Артемида, ты независима, сильна и грациозна, излучая уверенность и внутреннюю силу.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-shield-alt"></i> Независимость</span>
+                            <span class="quality-tag"><i class="fas fa-fist-raised"></i> Сила</span>
+                            <span class="quality-tag"><i class="fas fa-paw"></i> Грация</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="artemis">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <div class="comparison-item" data-mythology="greek" data-category="justice">
+                    <div class="comparison-badge">Древняя Греция</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>Θέμις</h3>
+                            <span class="comparison-name">Фемида</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-scale-balanced"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Фемида, ты справедлива и честна, всегда стремишься к балансу и правильным решениям.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-balance-scale"></i> Справедливость</span>
+                            <span class="quality-tag"><i class="fas fa-handshake"></i> Честность</span>
+                            <span class="quality-tag"><i class="fas fa-equals"></i> Баланс</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="themis">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <div class="comparison-item" data-mythology="greek" data-category="wisdom">
+                    <div class="comparison-badge">Древняя Греция</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>Μούσα</h3>
+                            <span class="comparison-name">Муза</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Муза, ты мотивируешь и пробуждаешь творчество, превращая обычное в искусство.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-palette"></i> Творчество</span>
+                            <span class="quality-tag"><i class="fas fa-feather-alt"></i> Мотивация</span>
+                            <span class="quality-tag"><i class="fas fa-star"></i> Искусство</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="muse">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Древний Рим -->
+                <div class="comparison-item" data-mythology="roman" data-category="beauty">
+                    <div class="comparison-badge">Древний Рим</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>Venus</h3>
+                            <span class="comparison-name">Венера</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Венера, ты олицетворяешь привязанность и очарование, даря миру гармонию и страсть.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-heart"></i> Привязанность</span>
+                            <span class="quality-tag"><i class="fas fa-fire"></i> Страсть</span>
+                            <span class="quality-tag"><i class="fas fa-rose"></i> Очарование</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="venus">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <div class="comparison-item" data-mythology="roman" data-category="wisdom">
+                    <div class="comparison-badge">Древний Рим</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>Minerva</h3>
+                            <span class="comparison-name">Минерва</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-owl"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Минерва, ты сочетаешь мудрость с мастерством, создавая совершенство в каждом деле.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-graduation-cap"></i> Мудрость</span>
+                            <span class="quality-tag"><i class="fas fa-tools"></i> Мастерство</span>
+                            <span class="quality-tag"><i class="fas fa-trophy"></i> Совершенство</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="minerva">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Скандинавия -->
+                <div class="comparison-item" data-mythology="norse" data-category="love">
+                    <div class="comparison-badge">Скандинавия</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>Freyja</h3>
+                            <span class="comparison-name">Фрейя</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Фрейя, ты обладаешь магией симпатии и изящества, принося радость и счастье.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-magic"></i> Магия</span>
+                            <span class="quality-tag"><i class="fas fa-smile"></i> Радость</span>
+                            <span class="quality-tag"><i class="fas fa-crown"></i> Величие</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="freyja">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <div class="comparison-item" data-mythology="norse" data-category="wisdom">
+                    <div class="comparison-badge">Скандинавия</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>Frigg</h3>
+                            <span class="comparison-name">Фригг</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Фригг, ты мудрая правительница, обладающая даром предвидения и заботы.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-eye"></i> Предвидение</span>
+                            <span class="quality-tag"><i class="fas fa-hands-helping"></i> Забота</span>
+                            <span class="quality-tag"><i class="fas fa-crown"></i> Мудрость</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="frigg">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Древний Египет -->
+                <div class="comparison-item" data-mythology="egyptian" data-category="wisdom">
+                    <div class="comparison-badge">Древний Египет</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>Isis</h3>
+                            <span class="comparison-name">Исида</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-ankh"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Исида, ты воплощаешь мудрость, магию и защиту, оберегая тех, кто тебе дорог.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-shield-alt"></i> Защита</span>
+                            <span class="quality-tag"><i class="fas fa-book-open"></i> Мудрость</span>
+                            <span class="quality-tag"><i class="fas fa-star-and-crescent"></i> Магия</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="isis">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <div class="comparison-item" data-mythology="egyptian" data-category="beauty">
+                    <div class="comparison-badge">Древний Египет</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>Hathor</h3>
+                            <span class="comparison-name">Хатхор</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Хатхор, ты даришь нежность, музыку и привлекательность, наполняя мир гармонией.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-heart"></i> Нежность</span>
+                            <span class="quality-tag"><i class="fas fa-music"></i> Музыка</span>
+                            <span class="quality-tag"><i class="fas fa-sparkles"></i> Привлекательность</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="hathor">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Славянская мифология -->
+                <div class="comparison-item" data-mythology="slavic" data-category="beauty">
+                    <div class="comparison-badge">Славянская</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>Лада</h3>
+                            <span class="comparison-name">Лада</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-dove"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Лада, ты богиня симпатии и очарования, приносящая гармонию и счастье в отношения.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-heart"></i> Симпатия</span>
+                            <span class="quality-tag"><i class="fas fa-peace"></i> Гармония</span>
+                            <span class="quality-tag"><i class="fas fa-flower"></i> Очарование</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="lada">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <div class="comparison-item" data-mythology="slavic" data-category="wisdom">
+                    <div class="comparison-badge">Славянская</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>Мокошь</h3>
+                            <span class="comparison-name">Мокошь</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-spider"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Мокошь, ты покровительница судьбы и ремесел, мудрая и заботливая.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-yin-yang"></i> Судьба</span>
+                            <span class="quality-tag"><i class="fas fa-hammer"></i> Ремесло</span>
+                            <span class="quality-tag"><i class="fas fa-seedling"></i> Забота</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="mokosh">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Индийская мифология -->
+                <div class="comparison-item" data-mythology="indian" data-category="beauty">
+                    <div class="comparison-badge">Индия</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>लक्ष्मी</h3>
+                            <span class="comparison-name">Лакшми</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-lotus"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Лакшми, ты олицетворяешь изящество, процветание и благополучие, принося удачу и счастье.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-gem"></i> Процветание</span>
+                            <span class="quality-tag"><i class="fas fa-star"></i> Изящество</span>
+                            <span class="quality-tag"><i class="fas fa-coins"></i> Удача</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="lakshmi">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <div class="comparison-item" data-mythology="indian" data-category="wisdom">
+                    <div class="comparison-badge">Индия</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>सरस्वती</h3>
+                            <span class="comparison-name">Сарасвати</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Сарасвати, ты богиня знаний, музыки и искусства, источник мудрости и творчества.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-graduation-cap"></i> Знания</span>
+                            <span class="quality-tag"><i class="fas fa-music"></i> Музыка</span>
+                            <span class="quality-tag"><i class="fas fa-paint-brush"></i> Творчество</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="saraswati">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <div class="comparison-item" data-mythology="indian" data-category="power">
+                    <div class="comparison-badge">Индия</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>दुर्गा</h3>
+                            <span class="comparison-name">Дурга</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Дурга, ты непобедимая защитница, сильная и бесстрашная, способная преодолеть любые препятствия.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-fist-raised"></i> Сила</span>
+                            <span class="quality-tag"><i class="fas fa-shield"></i> Защита</span>
+                            <span class="quality-tag"><i class="fas fa-fire"></i> Бесстрашие</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="durga">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Японская мифология -->
+                <div class="comparison-item" data-mythology="japanese" data-category="beauty">
+                    <div class="comparison-badge">Япония</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>天照</h3>
+                            <span class="comparison-name">Аматэрасу</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Аматэрасу, ты богиня солнца, источник света и жизни, озаряющая все вокруг своим очарованием.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-sun"></i> Свет</span>
+                            <span class="quality-tag"><i class="fas fa-star"></i> Очарование</span>
+                            <span class="quality-tag"><i class="fas fa-seedling"></i> Жизнь</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="amaterasu">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <div class="comparison-item" data-mythology="japanese" data-category="wisdom">
+                    <div class="comparison-badge">Япония</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>弁天</h3>
+                            <span class="comparison-name">Бэнтэн</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-water"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Бэнтэн, ты богиня музыки, красноречия и мудрости, текущая как вода, но сильная как океан.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-music"></i> Музыка</span>
+                            <span class="quality-tag"><i class="fas fa-comments"></i> Красноречие</span>
+                            <span class="quality-tag"><i class="fas fa-brain"></i> Мудрость</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="benten">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Кельтская мифология -->
+                <div class="comparison-item" data-mythology="celtic" data-category="nature">
+                    <div class="comparison-badge">Кельтская</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>Brigid</h3>
+                            <span class="comparison-name">Бригид</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Бригид, ты богиня огня, поэзии и кузнечного дела, стимулирующая и защищающая.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-fire"></i> Огонь</span>
+                            <span class="quality-tag"><i class="fas fa-feather-alt"></i> Поэзия</span>
+                            <span class="quality-tag"><i class="fas fa-hammer"></i> Мастерство</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="brigid">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <div class="comparison-item" data-mythology="celtic" data-category="nature">
+                    <div class="comparison-badge">Кельтская</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>Danu</h3>
+                            <span class="comparison-name">Дану</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-mountain"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Дану, ты мать-богиня, источник жизни и плодородия, мудрая и заботливая.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-heart"></i> Материнство</span>
+                            <span class="quality-tag"><i class="fas fa-leaf"></i> Природа</span>
+                            <span class="quality-tag"><i class="fas fa-seedling"></i> Плодородие</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="danu">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Китайская мифология -->
+                <div class="comparison-item" data-mythology="chinese" data-category="compassion">
+                    <div class="comparison-badge">Китай</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>觀音</h3>
+                            <span class="comparison-name">Гуаньинь</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-dove"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Гуаньинь, ты богиня милосердия и сострадания, слышащая мольбы всех живых существ.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-heart"></i> Милосердие</span>
+                            <span class="quality-tag"><i class="fas fa-hands-helping"></i> Сострадание</span>
+                            <span class="quality-tag"><i class="fas fa-ear-listen"></i> Понимание</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="guanyin">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <div class="comparison-item" data-mythology="chinese" data-category="immortality">
+                    <div class="comparison-badge">Китай</div>
+                    <div class="comparison-header">
+                        <div class="comparison-title-group">
+                            <h3>西王母</h3>
+                            <span class="comparison-name">Си Ванму</span>
+                        </div>
+                        <div class="comparison-icon">
+                            <i class="fas fa-peach"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-content">
+                        <p class="comparison-description">Как Си Ванму, ты королева-мать Запада, дарующая бессмертие и мудрость веков.</p>
+                        <div class="comparison-qualities">
+                            <span class="quality-tag"><i class="fas fa-infinity"></i> Бессмертие</span>
+                            <span class="quality-tag"><i class="fas fa-crown"></i> Мудрость</span>
+                            <span class="quality-tag"><i class="fas fa-magic"></i> Магия</span>
+                        </div>
+                    </div>
+                    <div class="comparison-footer">
+                        <span class="comparison-power">Сила: 100%</span>
+                        <button class="comparison-detail-btn" data-goddess="xiwangmu">
+                            <i class="fas fa-info-circle"></i> Подробнее
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Модальное окно с деталями -->
+            <div id="goddessModal" class="modal">
+                <div class="modal-content goddess-modal-content">
+                    <span class="close-modal">&times;</span>
+                    <div id="goddessModalContent"></div>
+                </div>
+            </div>
+
+            <div class="comparison-note">
+                <p><em>*Твои качества достойны сравнения с величайшими богинями всех мифологий мира</em></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция: Комплименты -->
+    <section id="compliments" class="section compliments-section">
+        <div class="container">
+            <h2 class="section-title">Комплименты для тебя</h2>
+            <p class="section-subtitle">Коллекция самых искренних и изящных слов, которые я хочу сказать тебе</p>
+            
+            <!-- Статистика -->
+            <div class="compliments-stats">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-heart"></i></div>
+                    <div class="stat-content">
+                        <span class="stat-number" id="totalCompliments">100+</span>
+                        <span class="stat-label">Комплиментов</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-star"></i></div>
+                    <div class="stat-content">
+                        <span class="stat-number" id="favoriteCount">0</span>
+                        <span class="stat-label">В избранном</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-tags"></i></div>
+                    <div class="stat-content">
+                        <span class="stat-number" id="categoryCount">8</span>
+                        <span class="stat-label">Категорий</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Поиск и фильтры -->
+            <div class="compliments-controls">
+                <div class="compliments-search">
+                    <div class="search-input-wrapper">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" id="complimentSearch" placeholder="Поиск комплимента...">
+                        <button class="search-clear" id="complimentSearchClear">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="compliments-filters">
+                    <button class="filter-btn active" data-filter="all">
+                        <i class="fas fa-globe"></i>
+                        <span>Все</span>
+                    </button>
+                    <button class="filter-btn" data-filter="beauty">
+                        <i class="fas fa-gem"></i>
+                        <span>Очарование</span>
+                    </button>
+                    <button class="filter-btn" data-filter="personality">
+                        <i class="fas fa-star"></i>
+                        <span>Характер</span>
+                    </button>
+                    <button class="filter-btn" data-filter="intelligence">
+                        <i class="fas fa-brain"></i>
+                        <span>Интеллект</span>
+                    </button>
+                    <button class="filter-btn" data-filter="love">
+                        <i class="fas fa-heart"></i>
+                        <span>Нежность</span>
+                    </button>
+                    <button class="filter-btn" data-filter="inspiration">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Мотивация</span>
+                    </button>
+                    <button class="filter-btn" data-filter="special">
+                        <i class="fas fa-crown"></i>
+                        <span>Исключительные</span>
+                    </button>
+                    <button class="filter-btn" data-filter="moments">
+                        <i class="fas fa-clock"></i>
+                        <span>Моменты</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Главный слайдер -->
+            <div class="compliments-slider">
+                <div class="slider-header">
+                    <h3><i class="fas fa-quote-left"></i> Избранные комплименты</h3>
+                    <div class="slider-indicators" id="sliderIndicators"></div>
+                </div>
+                <div class="slider-container">
+                    <div class="slider-track" id="sliderTrack">
+                        <!-- Слайды будут добавлены через JS -->
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button class="slider-btn prev-btn" id="prevBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="slider-counter">
+                        <span id="currentSlide">1</span> / <span id="totalSlides">5</span>
+                    </div>
+                    <button class="slider-btn next-btn" id="nextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Генератор комплиментов -->
+            <div class="compliments-generator">
+                <div class="generator-header">
+                    <h3><i class="fas fa-magic"></i> Генератор персональных комплиментов</h3>
+                    <p>Получи неповторимый комплимент, созданный специально для тебя</p>
+                </div>
+                <div class="generator-content">
+                    <div class="generated-compliment-card" id="generatedComplimentCard">
+                        <div class="compliment-icon-large">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <p id="generatedCompliment" class="generated-text">Нажми на кнопку, чтобы получить персональный комплимент</p>
+                        <div class="compliment-actions">
+                            <button class="action-icon-btn" id="favoriteComplimentBtn" title="Добавить в избранное">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="action-icon-btn" id="copyComplimentBtn" title="Копировать">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <button class="action-icon-btn" id="shareComplimentBtn" title="Поделиться">
+                                <i class="fas fa-share-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="generator-controls">
+                        <button class="btn-primary generate-btn" id="generateComplimentBtn">
+                            <i class="fas fa-sparkles"></i>
+                            <span>Создать комплимент</span>
+                        </button>
+                        <button class="btn-secondary" id="generateByCategoryBtn">
+                            <i class="fas fa-filter"></i>
+                            <span>По категории</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Коллекция комплиментов -->
+            <div class="compliments-collection">
+                <div class="collection-header">
+                    <h3><i class="fas fa-book"></i> Полная коллекция</h3>
+                    <div class="collection-actions">
+                        <button class="collection-action-btn" id="viewFavoritesBtn">
+                            <i class="fas fa-heart"></i>
+                            <span>Избранное</span>
+                        </button>
+                        <button class="collection-action-btn" id="shuffleBtn">
+                            <i class="fas fa-random"></i>
+                            <span>Перемешать</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="compliments-grid" id="complimentsGrid">
+                    <!-- Комплименты будут добавлены через JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция: Калькулятор чувств -->
+    <section id="calculator" class="section calculator-section">
+        <div class="container">
+            <h2 class="section-title">Калькулятор моих эмоций</h2>
+            <p class="section-subtitle">Детальный анализ интенсивности каждого аспекта моих переживаний к тебе</p>
+            <div class="calculator-container">
+                <!-- Главный дисплей -->
+                <div class="calculator-display">
+                    <div class="display-result">
+                        <span id="result">100</span>
+                        <span class="percent">%</span>
+                    </div>
+                    <div class="display-label">Общая интенсивность переживаний</div>
+                    <div class="display-stats">
+                        <div class="stat-item">
+                            <span class="stat-icon"><i class="fas fa-heart"></i></span>
+                            <span class="stat-label">Среднее</span>
+                            <span class="stat-value" id="averageValue">100</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon"><i class="fas fa-chart-line"></i></span>
+                            <span class="stat-label">Максимум</span>
+                            <span class="stat-value" id="maxValue">100</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon"><i class="fas fa-star"></i></span>
+                            <span class="stat-label">Активных</span>
+                            <span class="stat-value" id="activeCount">12</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Категории параметров -->
+                <div class="calculator-categories">
+                    <!-- Категория: Эмоции -->
+                    <div class="category-group" data-category="emotions">
+                        <div class="category-header">
+                            <i class="fas fa-heart category-icon"></i>
+                            <h3 class="category-title">Эмоциональная связь</h3>
+                            <span class="category-badge" id="emotionsBadge">0%</span>
+                        </div>
+                        <div class="category-controls">
+                            <div class="control-group">
+                                <div class="control-header">
+                                    <label for="value1"><i class="fas fa-brain"></i> Как часто я вспоминаю о тебе</label>
+                                    <span class="control-value" id="value1Display">25</span>
+                                </div>
+                                <div class="range-wrapper">
+                                    <input type="range" id="value1" min="0" max="100" value="25">
+                                </div>
+                                <div class="control-hint">Каждое воспоминание о тебе наполняет мой день светом</div>
+                            </div>
+                            <div class="control-group">
+                                <div class="control-header">
+                                    <label for="value2"><i class="fas fa-smile"></i> Сила моей радости рядом с тобой</label>
+                                    <span class="control-value" id="value2Display">25</span>
+                                </div>
+                                <div class="range-wrapper">
+                                    <input type="range" id="value2" min="0" max="100" value="25">
+                                </div>
+                                <div class="control-hint">Твоя улыбка - источник моего счастья</div>
+                            </div>
+                            <div class="control-group">
+                                <div class="control-header">
+                                    <label for="value3"><i class="fas fa-heartbeat"></i> Глубина моих переживаний</label>
+                                    <span class="control-value" id="value3Display">25</span>
+                                </div>
+                                <div class="range-wrapper">
+                                    <input type="range" id="value3" min="0" max="100" value="25">
+                                </div>
+                                <div class="control-hint">Эмоции, которые невозможно измерить словами</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Категория: Изумление -->
+                    <div class="category-group" data-category="admiration">
+                        <div class="category-header">
+                            <i class="fas fa-star category-icon"></i>
+                            <h3 class="category-title">Изумление и уважение</h3>
+                            <span class="category-badge" id="admirationBadge">0%</span>
+                        </div>
+                        <div class="category-controls">
+                            <div class="control-group">
+                                <div class="control-header">
+                                    <label for="value4"><i class="fas fa-gem"></i> Насколько ты избранная</label>
+                                    <span class="control-value" id="value4Display">25</span>
+                                </div>
+                                <div class="range-wrapper">
+                                    <input type="range" id="value4" min="0" max="100" value="25">
+                                </div>
+                                <div class="control-hint">Твоя неповторимость не имеет аналогов</div>
+                            </div>
+                            <div class="control-group">
+                                <div class="control-header">
+                                    <label for="value5"><i class="fas fa-lightbulb"></i> Сила моего изумления</label>
+                                    <span class="control-value" id="value5Display">25</span>
+                                </div>
+                                <div class="range-wrapper">
+                                    <input type="range" id="value5" min="0" max="100" value="25">
+                                </div>
+                                <div class="control-hint">Каждое твое качество вызывает восторг</div>
+                            </div>
+                            <div class="control-group">
+                                <div class="control-header">
+                                    <label for="value6"><i class="fas fa-crown"></i> Твоя значимость в моей жизни</label>
+                                    <span class="control-value" id="value6Display">25</span>
+                                </div>
+                                <div class="range-wrapper">
+                                    <input type="range" id="value6" min="0" max="100" value="25">
+                                </div>
+                                <div class="control-hint">Ты занимаешь особое место в моем сердце</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Категория: Взаимодействие -->
+                    <div class="category-group" data-category="interaction">
+                        <div class="category-header">
+                            <i class="fas fa-comments category-icon"></i>
+                            <h3 class="category-title">Взаимодействие и общение</h3>
+                            <span class="category-badge" id="interactionBadge">0%</span>
+                        </div>
+                        <div class="category-controls">
+                            <div class="control-group">
+                                <div class="control-header">
+                                    <label for="value7"><i class="fas fa-hand-holding-heart"></i> Ценность наших моментов</label>
+                                    <span class="control-value" id="value7Display">25</span>
+                                </div>
+                                <div class="range-wrapper">
+                                    <input type="range" id="value7" min="0" max="100" value="25">
+                                </div>
+                                <div class="control-hint">Каждая минута с тобой бесценна</div>
+                            </div>
+                            <div class="control-group">
+                                <div class="control-header">
+                                    <label for="value8"><i class="fas fa-magic"></i> Магия твоего присутствия</label>
+                                    <span class="control-value" id="value8Display">25</span>
+                                </div>
+                                <div class="range-wrapper">
+                                    <input type="range" id="value8" min="0" max="100" value="25">
+                                </div>
+                                <div class="control-hint">Ты превращаешь обычное в волшебное</div>
+                            </div>
+                            <div class="control-group">
+                                <div class="control-header">
+                                    <label for="value9"><i class="fas fa-infinity"></i> Желание быть рядом</label>
+                                    <span class="control-value" id="value9Display">25</span>
+                                </div>
+                                <div class="range-wrapper">
+                                    <input type="range" id="value9" min="0" max="100" value="25">
+                                </div>
+                                <div class="control-hint">Мое желание быть с тобой бесконечно</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Категория: Мотивация -->
+                    <div class="category-group" data-category="inspiration">
+                        <div class="category-header">
+                            <i class="fas fa-feather-alt category-icon"></i>
+                            <h3 class="category-title">Мотивация и рост</h3>
+                            <span class="category-badge" id="inspirationBadge">0%</span>
+                        </div>
+                        <div class="category-controls">
+                            <div class="control-group">
+                                <div class="control-header">
+                                    <label for="value10"><i class="fas fa-rocket"></i> Ты мотивируешь меня</label>
+                                    <span class="control-value" id="value10Display">25</span>
+                                </div>
+                                <div class="range-wrapper">
+                                    <input type="range" id="value10" min="0" max="100" value="25">
+                                </div>
+                                <div class="control-hint">Ты - мой источник мотивации</div>
+                            </div>
+                            <div class="control-group">
+                                <div class="control-header">
+                                    <label for="value11"><i class="fas fa-seedling"></i> Желание становиться лучше</label>
+                                    <span class="control-value" id="value11Display">25</span>
+                                </div>
+                                <div class="range-wrapper">
+                                    <input type="range" id="value11" min="0" max="100" value="25">
+                                </div>
+                                <div class="control-hint">Рядом с тобой я хочу быть лучшей версией себя</div>
+                            </div>
+                            <div class="control-group">
+                                <div class="control-header">
+                                    <label for="value12"><i class="fas fa-sun"></i> Свет, который ты даришь</label>
+                                    <span class="control-value" id="value12Display">25</span>
+                                </div>
+                                <div class="range-wrapper">
+                                    <input type="range" id="value12" min="0" max="100" value="25">
+                                </div>
+                                <div class="control-hint">Ты освещаешь мой путь</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Дополнительные функции -->
+                <div class="calculator-actions">
+                    <button class="action-btn" id="resetBtn">
+                        <i class="fas fa-redo"></i>
+                        <span>Сбросить</span>
+                    </button>
+                    <button class="action-btn" id="saveBtn">
+                        <i class="fas fa-save"></i>
+                        <span>Сохранить</span>
+                    </button>
+                    <button class="action-btn" id="shareBtn">
+                        <i class="fas fa-share-alt"></i>
+                        <span>Поделиться</span>
+                    </button>
+                </div>
+
+                <div class="calculator-info">
+                    <p><i class="fas fa-info-circle"></i> Независимо от того, как ты настроишь эти параметры, результат всегда будет 100%, потому что мои переживания к тебе - абсолютны и неизмеримы.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="footer-particles"></div>
+        <div class="footer-glow"></div>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-main">
+                    <div class="footer-logo-section">
+                        <a href="#hero" class="footer-logo">
+                            <div class="footer-logo-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="footer-logo-text">
+                                <span class="logo-main">Для тебя</span>
+                                <span class="logo-subtitle">Сайт о чувствах</span>
+                            </div>
+                        </a>
+                        <p class="footer-description">Создано с бесконечной нежностью специально для самой избранной. Каждая строка кода написана с любовью.</p>
+                    </div>
+                    
+                    <div class="footer-navigation">
+                        <h3 class="footer-title">Навигация</h3>
+                        <ul class="footer-nav-list">
+                            <li><a href="#hero"><i class="fas fa-chevron-right"></i> Главная</a></li>
+                            <li><a href="#about"><i class="fas fa-chevron-right"></i> О ней</a></li>
+                            <li><a href="#qualities"><i class="fas fa-chevron-right"></i> Качества</a></li>
+                            <li><a href="#comparison"><i class="fas fa-chevron-right"></i> Сравнение</a></li>
+                            <li><a href="#compliments"><i class="fas fa-chevron-right"></i> Комплименты</a></li>
+                            <li><a href="#calculator"><i class="fas fa-chevron-right"></i> Калькулятор</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-actions">
+                        <h3 class="footer-title">Действия</h3>
+                        <div class="footer-buttons">
+                            <a href="#hero" class="footer-btn">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>Наверх</span>
+                            </a>
+                            <button class="footer-btn" id="footerMessageBtn">
+                                <i class="fas fa-envelope"></i>
+                                <span>Секретное сообщение</span>
+                            </button>
+                        </div>
+                        <div class="footer-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-heart"></i>
+                                <span class="stat-value" id="footerHearts">∞</span>
+                                <span class="stat-label">Чувств</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-star"></i>
+                                <span class="stat-value" id="footerStars">100%</span>
+                                <span class="stat-label">Оценка</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-divider"></div>
+
+                <div class="footer-bottom">
+                    <div class="footer-copyright">
+                        <p>© 2025 Все переживания защищены</p>
+                        <p class="copyright-subtitle">Этот сайт будет обновляться по мере роста моих эмоций</p>
+                    </div>
+                    <div class="footer-decoration">
+                        <div class="decoration-heart">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="decoration-text">С любовью</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="performance.js"></script>
+    <script src="calculator.js"></script>
+    <script src="modal.js"></script>
+    <script src="comparison.js"></script>
+    <script src="compliments.js"></script>
+    <script src="about.js"></script>
+    <script src="qualities.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
